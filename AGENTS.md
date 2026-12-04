@@ -138,7 +138,18 @@ as before.
 ## Constraints
 
 - Free and open-source tooling only; GPL-3.0-or-later.
+- **GGG's rules.** Grinding Gear Games set the rules for tools that use their servers in their
+  [developer docs](https://www.pathofexile.com/developer/docs), backed by sections 7 and 22 of
+  their [Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy).
+  Breaking them can lose the app its access and can get players' accounts terminated. The
+  desktop repo's `AGENTS.md` (*GGG's rules*) has them in full; for this app they mean:
+  - The trade API (`/api/trade`, `/api/trade2`) isn't a documented GGG API: use it the way the
+    trade site does for one player's own searches, and add no other undocumented GGG endpoint.
+    Prefer a documented API when one covers the need.
+  - A small, fixed number of requests per check (one search and one or two fetches), sent only
+    when the user asks. Follow the rate-limit headers of every reply; never hard-code limits.
+  - GGG restricts clients that make many invalid requests (any 4xx, 429 included): never retry a
+    4xx automatically, and decide on the status or error code, not the message text.
+  - Every request carries the Looting Glass User-Agent with its version.
 - Fan-made: keep the "not affiliated with or endorsed by Grinding Gear Games" notice in the app
-  and README.
-- GGG asks API clients to identify themselves: keep the User-Agent, and keep API traffic modest
-  (one search and one or two fetches per check).
+  and README, use no GGG or game logos, and keep the app free (GGG's IP may not earn money).
